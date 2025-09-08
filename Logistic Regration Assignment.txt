@@ -1,0 +1,333 @@
+1. Choose a Tool:
+Use a statistical software package (like R, Python with libraries such as Pandas, or specialized data analysis tools) to load your dataset.
+Import the Data:
+Import the data from its source (e.g., a CSV file, database, or spreadsheet) into the chosen software.
+
+2.1 Pandas provides various methods for handling missing data, typically represented as NaN (Not a Number) or None. The choice of method depends on the nature of the data and the analysis goals.
+
+1. Detecting Missing Values:
+
+isnull() or isna(): Returns a boolean DataFrame indicating where missing values are located.
+notnull() or notna(): Returns a boolean DataFrame indicating where non-missing values are located.
+df.isnull().sum(): Provides a count of missing values per column.
+
+2. Dropping Missing Values:
+
+dropna(): Removes rows or columns containing missing values.
+df.dropna(axis=0) (default): Drops rows with any missing values.
+df.dropna(axis=1): Drops columns with any missing values.
+df.dropna(how='all'): Drops rows/columns only if all values are missing.
+df.dropna(subset=['column_name']): Drops rows where missing values are present in specific columns.
+
+3. Filling Missing Values (Imputation):
+
+fillna(value): Replaces NaN with a specified value.
+df.fillna(0): Fills missing values with 0.
+df.fillna(df.mean()): Fills missing values in each numerical column with its respective mean.
+fillna(method='ffill'): Forward fill, propagates the last valid observation forward to next NaN.
+fillna(method='bfill'): Backward fill, propagates the next valid observation backward to previous NaN.
+interpolate(): Estimates missing values based on surrounding data points using various interpolation methods (e.g., linear, polynomial).
+
+2.2  df['Gender'] = df['Gender'].str.lower().replace({'m': 'male'})
+    print(df['Gender'].unique())
+
+2.3 Dropping redundant columns in a dataset involves identifying columns that provide no unique or valuable information and removing them to streamline data and improve model performance.
+
+3 A train-validation split divides a machine learning dataset into three distinct sets: a training set to build the model, a validation set to fine-tune hyperparameters and evaluate performance during development, and a test set to provide an unbiased final evaluation of the model's generalization to unseen data.
+
+3.1 A dataset can be split into training and validation sets with a \(70:30\) ratio by following these steps:     1.  Determine the total number of samples: The total number of samples in the dataset, denoted as \(N\), is identified. 2.  Calculate the number of training samples: The number of samples for the training set, \(N_{\text{train}}\), is calculated as \(N_{\text{train}}=\text{round}(N\times 0.70)\). 3.  Calculate the number of validation samples: The number of samples for the validation set, \(N_{\text{validation}}\), is calculated as \(N_{\text{validation}}=N-N_{\text{train}}\). 4.  Randomly select training samples: \(N_{\text{train}}\) samples are randomly selected from the original dataset to form the training set. 5.  Assign remaining samples to validation: The remaining \(N_{\text{validation}}\) samples, which were not selected for the training set, are assigned to the validation set.           Final Answer               The data is split into a training set containing \(70\%\) of the samples and a validation set containing \(30\%\) of the samples.
+
+4 Exploratory Data Analysis (EDA) on training data is a crucial initial step in any data science or machine learning project. It involves examining, summarizing, and visualizing the main characteristics of the dataset to gain a deep understanding of its structure, patterns, and potential issues before building a model.
+Key aspects of EDA on training data include:
+
+Data Understanding:
+
+Descriptive Statistics: Calculating summary statistics (mean, median, standard deviation, quartiles, etc.) for numerical features to understand their distribution and central tendencies.
+Data Types: Identifying the data types of each feature (numerical, categorical, textual, etc.) and ensuring they are appropriate for analysis.
+Missing Values: Detecting and quantifying missing values in each feature and strategizing for their handling (imputation, removal, etc.).
+
+Data Quality Assessment:
+
+Outlier Detection: Identifying and analyzing outliers that may significantly impact model performance.
+Duplicate Records: Checking for and addressing duplicate entries in the dataset.
+Inconsistencies: Uncovering and resolving inconsistencies in data entry or formatting.
+
+Feature Analysis:
+
+Univariate Analysis: Analyzing individual features using histograms, box plots, and frequency distributions to understand their spread, skewness, and unique values.
+Bivariate Analysis: Exploring relationships between pairs of features using scatter plots, correlation matrices, and contingency tables to identify potential correlations or dependencies.
+Multivariate Analysis: Investigating relationships among multiple features simultaneously, often using techniques like pair plots or dimensionality reduction methods.
+
+Visualization:
+
+Creating various plots and charts (histograms, bar charts, scatter plots, box plots, heatmaps) to visually represent data distributions, relationships, and patterns, making complex information more accessible.
+Benefits of performing EDA on training data:
+
+Informed Feature Engineering:
+
+Insights from EDA can guide the creation of new features or transformation of existing ones.
+
+Appropriate Model Selection:
+
+Understanding data characteristics helps in choosing suitable machine learning algorithms.
+
+Effective Data Preprocessing:
+
+EDA reveals data quality issues that need to be addressed before training.
+
+Hypothesis Generation:
+
+It aids in formulating and testing hypotheses about the data and its underlying relationships.
+
+Improved Model Performance:
+
+A thorough understanding of the data leads to more robust and accurate models.
+
+4.1 perform univariate analysis, you examine and describe a single variable at a time using summary statistics (like mean, median, standard deviation) and visualizations (histograms, box plots) to understand its distribution, central tendency, and spread
+
+4.2 To perform correlation analysis, you must identify two quantitative variables, collect paired data for them, choose an appropriate correlation coefficient (like Pearson for linear relationships), calculate the coefficient, and interpret its value as a measure of the strength and direction of their linear relationship, typically using software tools.
+
+4.3 To check the class balance in a dataset, the distribution of instances across different classes within the target variable needs to be examined. This is particularly relevant in classification problems where the goal is to predict a categorical outcome.
+
+4.4 first gather data on two variables (X and Y) and then use methods like scatter plots for visual patterns, correlation coefficients (e.g., Pearson's r) to measure linear association, and regression analysis to model the relationship and make predictions. For categorical data, you might use a chi-square test to compare categories. 
+
+5. Exploratory Data Analysis (EDA) on validation data is a crucial step in the machine learning workflow, particularly after initial model training and evaluation. While the primary EDA is typically performed on the entire dataset before splitting into train, validation, and test sets to gain a holistic understanding of the data, a focused EDA on the validation set serves specific purposes:
+
+6. Feature engineering is a crucial machine learning step where raw data is transformed into features (input variables) that improve a model's performance, accuracy, and interpretability. It involves using domain knowledge to create, select, transform, and extract new data features from existing ones to make the data more effective for algorithms. Key techniques include one-hot encoding, binning, feature scaling, and creating new calculated features. 
+
+6.1 Dummy variable creation is the process of transforming categorical variables into a numerical format (binary, 1s and 0s) for use in statistical models, where a new column represents each category
+
+6.2. Feature scaling is a data preprocessing technique in machine learning that transforms numerical features to a common scale to prevent features with larger ranges from dominating those with smaller ranges
+
+7. Model building is a hobby and career that involves the creation of physical models either from kits or from materials and components acquired by the builder. The kits contain several pieces that need to be assembled in order to make a final model.
+
+7.1 Feature selection is the process of identifying and choosing the most relevant input features from a dataset to build a machine learning model
+
+7.2 Logistic regression is one of the most commonly used models to account for confounders in medical literature. The article introduces how to perform purposeful selection model building strategy with R. I stress on the use of likelihood ratio test to see whether deleting a variable will have significant impact on model fit. A deleted variable should also be checked for whether it is an important adjustment of remaining covariates. Interaction should be checked to disentangle complex relationship between covariates and their synergistic effect on response variable. Model should be checked for the goodness-of-fit (GOF). In other words, how the fitted model reflects the real data. Hosmer-Lemeshow GOF test is the most widely used for logistic regression model.
+
+Keywords: Logistic regression, interaction, R, purposeful selection, linearity, Hosmer-Lemeshow
+
+
+7.3  ROC Curves - Video | NCSS Statistical Software | NCSS.comTo find the optimal cutoff, you must choose a criterion, such as Youden's J index, which is the maximum sum of sensitivity and specificity minus 1
+
+8. Prediction and model evaluation are intertwined processes where a machine learning model generates predictions, and then these predictions are assessed for accuracy and reliability using metrics and validation techniques on unseen data.
+
+8.1  Making predictions over the validation set involves using a trained machine learning model to generate outputs for the data points within the validation set. This process is a crucial step in model evaluation and hyperparameter tuning.
+
+
+8.2 Accuracy=TP+TN/TP+TN+FN+FP  
+   
+  WHERE
+TP (True Positives): The number of instances correctly predicted as positive.
+TN (True Negatives): The number of instances correctly predicted as negative.
+FN (False Negatives): The number of instances incorrectly predicted as negative (they were actually positive).
+FP (False Positives): The number of instances incorrectly predicted as positive (they were actually negative).
+
+8.3  true_positive = 100 # Example value
+  true_negative = 50 # Example value
+false_positive = 10 # Example value
+false_negative = 40 # Example value
+
+8.4 To calculate sensitivity, we'll need:
+
+Number of true positive cases (TP); and
+Number of false negative cases (FN).
+And the following sensitivity equation:
+
+Sensitivity = TP / (TP + FN)
+
+TP + FN = Total number of people with the disease; and
+
+TN + FP = Total number of people without the disease.
+
+
+To calculate specificity, we'll need:
+
+Number of true negative cases (TN); and
+Number of false positive cases (FP).
+And the following specificity equation:
+
+Specificity = TN / (FP + TN)
+
+8.5  Calculate Precision
+Formula: Precision = TP / (TP + FP) 
+
+Example
+Let's say a model identifies 8 emails as spam, but only 5 are actually spam. There were actually 12 spam emails in the dataset in total. 
+TP = 5 (correctly identified spam)
+FP = 3 (incorrectly identified as spam)
+FN = 7 (actual spam emails that were missed)
+Precision = 5 / (5 + 3) = 5/8 = 0.625 or 62.5%
+This means 62.5% of the emails the model flagged as spam were actual spam.
+
+AND Calculate Recall
+Formula: Recall = TP / (TP + FN)
+
+Recall = 5 / (5 + 7) = 5/12 = 0.417 or 41.7%
+This means the model only identified 41.7% of the total actual spam emails. 1. Choose a Tool:
+Use a statistical software package (like R, Python with libraries such as Pandas, or specialized data analysis tools) to load your dataset.
+Import the Data:
+Import the data from its source (e.g., a CSV file, database, or spreadsheet) into the chosen software.
+
+2.1 Pandas provides various methods for handling missing data, typically represented as NaN (Not a Number) or None. The choice of method depends on the nature of the data and the analysis goals.
+
+1. Detecting Missing Values:
+
+isnull() or isna(): Returns a boolean DataFrame indicating where missing values are located.
+notnull() or notna(): Returns a boolean DataFrame indicating where non-missing values are located.
+df.isnull().sum(): Provides a count of missing values per column.
+
+2. Dropping Missing Values:
+
+dropna(): Removes rows or columns containing missing values.
+df.dropna(axis=0) (default): Drops rows with any missing values.
+df.dropna(axis=1): Drops columns with any missing values.
+df.dropna(how='all'): Drops rows/columns only if all values are missing.
+df.dropna(subset=['column_name']): Drops rows where missing values are present in specific columns.
+
+3. Filling Missing Values (Imputation):
+
+fillna(value): Replaces NaN with a specified value.
+df.fillna(0): Fills missing values with 0.
+df.fillna(df.mean()): Fills missing values in each numerical column with its respective mean.
+fillna(method='ffill'): Forward fill, propagates the last valid observation forward to next NaN.
+fillna(method='bfill'): Backward fill, propagates the next valid observation backward to previous NaN.
+interpolate(): Estimates missing values based on surrounding data points using various interpolation methods (e.g., linear, polynomial).
+
+2.2  df['Gender'] = df['Gender'].str.lower().replace({'m': 'male'})
+    print(df['Gender'].unique())
+
+2.3 Dropping redundant columns in a dataset involves identifying columns that provide no unique or valuable information and removing them to streamline data and improve model performance.
+
+3 A train-validation split divides a machine learning dataset into three distinct sets: a training set to build the model, a validation set to fine-tune hyperparameters and evaluate performance during development, and a test set to provide an unbiased final evaluation of the model's generalization to unseen data.
+
+3.1 A dataset can be split into training and validation sets with a \(70:30\) ratio by following these steps:     1.  Determine the total number of samples: The total number of samples in the dataset, denoted as \(N\), is identified. 2.  Calculate the number of training samples: The number of samples for the training set, \(N_{\text{train}}\), is calculated as \(N_{\text{train}}=\text{round}(N\times 0.70)\). 3.  Calculate the number of validation samples: The number of samples for the validation set, \(N_{\text{validation}}\), is calculated as \(N_{\text{validation}}=N-N_{\text{train}}\). 4.  Randomly select training samples: \(N_{\text{train}}\) samples are randomly selected from the original dataset to form the training set. 5.  Assign remaining samples to validation: The remaining \(N_{\text{validation}}\) samples, which were not selected for the training set, are assigned to the validation set.           Final Answer               The data is split into a training set containing \(70\%\) of the samples and a validation set containing \(30\%\) of the samples.
+
+4 Exploratory Data Analysis (EDA) on training data is a crucial initial step in any data science or machine learning project. It involves examining, summarizing, and visualizing the main characteristics of the dataset to gain a deep understanding of its structure, patterns, and potential issues before building a model.
+Key aspects of EDA on training data include:
+
+Data Understanding:
+
+Descriptive Statistics: Calculating summary statistics (mean, median, standard deviation, quartiles, etc.) for numerical features to understand their distribution and central tendencies.
+Data Types: Identifying the data types of each feature (numerical, categorical, textual, etc.) and ensuring they are appropriate for analysis.
+Missing Values: Detecting and quantifying missing values in each feature and strategizing for their handling (imputation, removal, etc.).
+
+Data Quality Assessment:
+
+Outlier Detection: Identifying and analyzing outliers that may significantly impact model performance.
+Duplicate Records: Checking for and addressing duplicate entries in the dataset.
+Inconsistencies: Uncovering and resolving inconsistencies in data entry or formatting.
+
+Feature Analysis:
+
+Univariate Analysis: Analyzing individual features using histograms, box plots, and frequency distributions to understand their spread, skewness, and unique values.
+Bivariate Analysis: Exploring relationships between pairs of features using scatter plots, correlation matrices, and contingency tables to identify potential correlations or dependencies.
+Multivariate Analysis: Investigating relationships among multiple features simultaneously, often using techniques like pair plots or dimensionality reduction methods.
+
+Visualization:
+
+Creating various plots and charts (histograms, bar charts, scatter plots, box plots, heatmaps) to visually represent data distributions, relationships, and patterns, making complex information more accessible.
+Benefits of performing EDA on training data:
+
+Informed Feature Engineering:
+
+Insights from EDA can guide the creation of new features or transformation of existing ones.
+
+Appropriate Model Selection:
+
+Understanding data characteristics helps in choosing suitable machine learning algorithms.
+
+Effective Data Preprocessing:
+
+EDA reveals data quality issues that need to be addressed before training.
+
+Hypothesis Generation:
+
+It aids in formulating and testing hypotheses about the data and its underlying relationships.
+
+Improved Model Performance:
+
+A thorough understanding of the data leads to more robust and accurate models.
+
+4.1 perform univariate analysis, you examine and describe a single variable at a time using summary statistics (like mean, median, standard deviation) and visualizations (histograms, box plots) to understand its distribution, central tendency, and spread
+
+4.2 To perform correlation analysis, you must identify two quantitative variables, collect paired data for them, choose an appropriate correlation coefficient (like Pearson for linear relationships), calculate the coefficient, and interpret its value as a measure of the strength and direction of their linear relationship, typically using software tools.
+
+4.3 To check the class balance in a dataset, the distribution of instances across different classes within the target variable needs to be examined. This is particularly relevant in classification problems where the goal is to predict a categorical outcome.
+
+4.4 first gather data on two variables (X and Y) and then use methods like scatter plots for visual patterns, correlation coefficients (e.g., Pearson's r) to measure linear association, and regression analysis to model the relationship and make predictions. For categorical data, you might use a chi-square test to compare categories. 
+
+5. Exploratory Data Analysis (EDA) on validation data is a crucial step in the machine learning workflow, particularly after initial model training and evaluation. While the primary EDA is typically performed on the entire dataset before splitting into train, validation, and test sets to gain a holistic understanding of the data, a focused EDA on the validation set serves specific purposes:
+
+6. Feature engineering is a crucial machine learning step where raw data is transformed into features (input variables) that improve a model's performance, accuracy, and interpretability. It involves using domain knowledge to create, select, transform, and extract new data features from existing ones to make the data more effective for algorithms. Key techniques include one-hot encoding, binning, feature scaling, and creating new calculated features. 
+
+6.1 Dummy variable creation is the process of transforming categorical variables into a numerical format (binary, 1s and 0s) for use in statistical models, where a new column represents each category
+
+6.2. Feature scaling is a data preprocessing technique in machine learning that transforms numerical features to a common scale to prevent features with larger ranges from dominating those with smaller ranges
+
+7. Model building is a hobby and career that involves the creation of physical models either from kits or from materials and components acquired by the builder. The kits contain several pieces that need to be assembled in order to make a final model.
+
+7.1 Feature selection is the process of identifying and choosing the most relevant input features from a dataset to build a machine learning model
+
+7.2 Logistic regression is one of the most commonly used models to account for confounders in medical literature. The article introduces how to perform purposeful selection model building strategy with R. I stress on the use of likelihood ratio test to see whether deleting a variable will have significant impact on model fit. A deleted variable should also be checked for whether it is an important adjustment of remaining covariates. Interaction should be checked to disentangle complex relationship between covariates and their synergistic effect on response variable. Model should be checked for the goodness-of-fit (GOF). In other words, how the fitted model reflects the real data. Hosmer-Lemeshow GOF test is the most widely used for logistic regression model.
+
+Keywords: Logistic regression, interaction, R, purposeful selection, linearity, Hosmer-Lemeshow
+
+
+7.3  ROC Curves - Video | NCSS Statistical Software | NCSS.comTo find the optimal cutoff, you must choose a criterion, such as Youden's J index, which is the maximum sum of sensitivity and specificity minus 1
+
+8. Prediction and model evaluation are intertwined processes where a machine learning model generates predictions, and then these predictions are assessed for accuracy and reliability using metrics and validation techniques on unseen data.
+
+8.1  Making predictions over the validation set involves using a trained machine learning model to generate outputs for the data points within the validation set. This process is a crucial step in model evaluation and hyperparameter tuning.
+
+
+8.2 Accuracy=TP+TN/TP+TN+FN+FP  
+   
+  WHERE
+TP (True Positives): The number of instances correctly predicted as positive.
+TN (True Negatives): The number of instances correctly predicted as negative.
+FN (False Negatives): The number of instances incorrectly predicted as negative (they were actually positive).
+FP (False Positives): The number of instances incorrectly predicted as positive (they were actually negative).
+
+8.3  true_positive = 100 # Example value
+  true_negative = 50 # Example value
+false_positive = 10 # Example value
+false_negative = 40 # Example value
+
+8.4 To calculate sensitivity, we'll need:
+
+Number of true positive cases (TP); and
+Number of false negative cases (FN).
+And the following sensitivity equation:
+
+Sensitivity = TP / (TP + FN)
+
+TP + FN = Total number of people with the disease; and
+
+TN + FP = Total number of people without the disease.
+
+
+To calculate specificity, we'll need:
+
+Number of true negative cases (TN); and
+Number of false positive cases (FP).
+And the following specificity equation:
+
+Specificity = TN / (FP + TN)
+
+8.5  Calculate Precision
+Formula: Precision = TP / (TP + FP) 
+
+Example
+Let's say a model identifies 8 emails as spam, but only 5 are actually spam. There were actually 12 spam emails in the dataset in total. 
+TP = 5 (correctly identified spam)
+FP = 3 (incorrectly identified as spam)
+FN = 7 (actual spam emails that were missed)
+Precision = 5 / (5 + 3) = 5/8 = 0.625 or 62.5%
+This means 62.5% of the emails the model flagged as spam were actual spam.
+
+AND Calculate Recall
+Formula: Recall = TP / (TP + FN)
+
+Recall = 5 / (5 + 7) = 5/12 = 0.417 or 41.7%
+This means the model only identified 41.7% of the total actual spam emails. 
